@@ -1,8 +1,10 @@
+import UnitConverter from '@/components/calculators/unit/UnitConverter'
+
 export default function UnitPage() {
   return (
-    <div className="text-slate-900">
-      <h1 className="text-2xl font-bold mb-4">단위 변환기</h1>
-      <p className="text-slate-500">준비 중...</p>
+    <div>
+      <h1 className="text-2xl font-bold text-slate-900 mb-6">단위 변환기</h1>
+      <UnitConverter />
     </div>
   )
 }
