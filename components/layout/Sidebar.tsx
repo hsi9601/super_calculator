@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
+import { useHistoryStore } from '@/lib/store/historyStore'
+import { formatRelativeTime } from '@/lib/utils/format'
 
 const menuItems = [
   { href: '/compound', label: '복리 계산기', emoji: '📊' },
@@ -15,6 +17,7 @@ const menuItems = [
 
 export default function Sidebar() {
   const pathname = usePathname()
+  const entries = useHistoryStore((s) => s.entries)
 
   return (
     <aside className="w-60 shrink-0 bg-white border-r border-slate-200 flex flex-col min-h-screen">
@@ -55,7 +58,22 @@ export default function Sidebar() {
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
           최근 계산
         </p>
-        <p className="text-xs text-slate-400">추후 구현 예정</p>
+        {entries.length === 0 ? (
+          <p className="text-xs text-slate-400 px-2">최근 계산 없음</p>
+        ) : (
+          <div className="flex flex-col gap-1">
+            {entries.map((entry) => (
+              <Link
+                key={entry.id}
+                href={`/${entry.type}`}
+                className="flex flex-col gap-0.5 rounded-md px-2 py-1.5 hover:bg-slate-100 transition-colors"
+              >
+                <p className="text-xs text-slate-700 truncate">{entry.label}</p>
+                <p className="text-xs text-slate-400">{formatRelativeTime(entry.timestamp)}</p>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </aside>
   )

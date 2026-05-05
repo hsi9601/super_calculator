@@ -1,8 +1,10 @@
 "use client"
 
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useCalculatorStore } from '@/lib/store/calculatorStore'
+import { useHistoryStore } from '@/lib/store/historyStore'
 import { calcLoan, calcLoanComparison } from '@/lib/calculations/loan'
+import { formatKRW } from '@/lib/utils/format'
 import LoanForm from './LoanForm'
 import LoanResult from './LoanResult'
 import LoanTable from './LoanTable'
@@ -12,8 +14,18 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
 export default function LoanCalculator() {
   const { loanParams } = useCalculatorStore()
+  const addEntry = useHistoryStore((s) => s.addEntry)
 
   const result = useMemo(() => calcLoan(loanParams), [loanParams])
+
+  useEffect(() => {
+    addEntry({
+      type: 'loan',
+      label: `대출 ${formatKRW(loanParams.principal)} · ${loanParams.annualRate}%`,
+      params: loanParams as unknown as Record<string, unknown>,
+    })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loanParams])
 
   const comparisonResults = useMemo(
     () =>

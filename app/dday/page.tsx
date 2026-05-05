@@ -1,8 +1,10 @@
-export default function DDayPage() {
+import DdayCalculator from '@/components/calculators/dday/DdayCalculator'
+
+export default function DdayPage() {
   return (
-    <div className="text-slate-900">
-      <h1 className="text-2xl font-bold mb-4">D-Day</h1>
-      <p className="text-slate-500">준비 중...</p>
+    <div>
+      <h1 className="text-2xl font-bold text-slate-900 mb-6">D-Day 관리</h1>
+      <DdayCalculator />
     </div>
   )
 }

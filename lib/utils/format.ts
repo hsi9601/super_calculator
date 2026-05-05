@@ -48,3 +48,15 @@ export function formatPercent(value: number, decimals = 2): string {
  * JetBrains Mono 폰트용 클래스명 (tabular-nums 포함)
  */
 export const monoClass = 'font-mono tabular-nums'
+
+/**
+ * 타임스탬프를 상대적 시간 문자열로 포맷
+ * 예: "방금 전", "5분 전", "2시간 전", "3일 전"
+ */
+export function formatRelativeTime(timestamp: number): string {
+  const seconds = Math.floor((Date.now() - timestamp) / 1000)
+  if (seconds < 60) return '방금 전'
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}분 전`
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)}시간 전`
+  return `${Math.floor(seconds / 86400)}일 전`
+}
