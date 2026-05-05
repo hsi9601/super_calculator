@@ -20,6 +20,7 @@ export default function Sidebar() {
   const pathname = usePathname()
   const entries = useHistoryStore((s) => s.entries)
   const [mounted, setMounted] = useState(false)
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), [])
 
   return (

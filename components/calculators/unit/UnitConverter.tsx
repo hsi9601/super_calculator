@@ -40,10 +40,7 @@ export default function UnitConverter() {
     temperature: 'celsius',
   })
 
-  const categoryDef = UNIT_CATEGORIES.find(c => c.id === activeCategory)!
   const inputValue = inputValues[activeCategory]
-  const selectedUnitId = selectedUnits[activeCategory]
-  const fromUnit = categoryDef.units.find(u => u.id === selectedUnitId) ?? categoryDef.units[0]
   const numericValue = parseFloat(inputValue)
   const hasValue = inputValue !== '' && !isNaN(numericValue)
 
