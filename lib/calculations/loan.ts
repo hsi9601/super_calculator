@@ -48,7 +48,7 @@ export function calcEqualPayment(params: LoanParams): LoanResult {
       // 마지막 회차: 잔여 원금 전부 상환 (부동소수점 오차 처리)
       principalPayment = remaining
     } else {
-      principalPayment = monthlyPayment - interest
+      principalPayment = Math.max(0, monthlyPayment - interest)
     }
 
     remaining = Math.round(remaining - principalPayment)

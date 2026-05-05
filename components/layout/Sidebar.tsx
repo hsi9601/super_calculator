@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useState, useEffect } from 'react'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import { useHistoryStore } from '@/lib/store/historyStore'
@@ -18,6 +19,8 @@ const menuItems = [
 export default function Sidebar() {
   const pathname = usePathname()
   const entries = useHistoryStore((s) => s.entries)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   return (
     <aside className="w-60 shrink-0 bg-white border-r border-slate-200 flex flex-col min-h-screen">
@@ -58,7 +61,7 @@ export default function Sidebar() {
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
           최근 계산
         </p>
-        {entries.length === 0 ? (
+        {!mounted ? null : entries.length === 0 ? (
           <p className="text-xs text-slate-400 px-2">최근 계산 없음</p>
         ) : (
           <div className="flex flex-col gap-1">

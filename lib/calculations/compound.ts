@@ -118,8 +118,6 @@ export function calcCompound(params: CompoundParams): CompoundResult {
     totalDeposit: principal,
   })
 
-  const totalYears = years + (months > 0 || days > 0 ? 1 : 0)
-
   for (let y = 1; y <= Math.max(years, 1); y++) {
     const daysAtYear = y * 365
     if (daysAtYear > totalDays) break
